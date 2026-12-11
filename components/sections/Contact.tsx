@@ -21,7 +21,7 @@ export default function Contact() {
         {/* Header */}
         <SectionReveal className="mb-12">
           <span className="text-accent font-mono tracking-widest uppercase text-sm mb-4 block">
-            08. Contact
+            09. Contact
           </span>
           <AnimatedTitle 
             text1="Get" 

@@ -11,10 +11,15 @@ interface AnimatedTitleProps {
 export default function AnimatedTitle({ 
   text1, 
   text2, 
-  className = "text-4xl lg:text-6xl font-black font-display tracking-tight leading-tight" 
+  className = "" 
 }: AnimatedTitleProps) {
+  const hasCustomSize = /\btext-(xs|sm|base|lg|xl|\dxl)\b/.test(className);
   return (
-    <h2 className={`flex flex-wrap gap-x-3 md:gap-x-4 ${className}`}>
+    <h2
+      className={`flex flex-wrap gap-x-3 md:gap-x-4 font-black font-display tracking-tight leading-tight ${
+        hasCustomSize ? "" : "text-4xl lg:text-6xl"
+      } ${className}`.trim()}
+    >
       {/* Part 1: Solid Text fading in */}
       <motion.span
         className="text-main drop-shadow-sm"

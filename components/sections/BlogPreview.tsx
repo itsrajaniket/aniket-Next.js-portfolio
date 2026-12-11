@@ -24,7 +24,7 @@ export default function BlogPreview() {
         <SectionReveal className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
           <div>
             <span className="text-accent font-mono tracking-widest uppercase text-sm mb-4 block">
-              07. Writing
+              08. Writing
             </span>
             <AnimatedTitle 
               text1="The Technical" 

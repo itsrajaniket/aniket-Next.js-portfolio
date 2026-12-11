@@ -117,4 +117,18 @@ export const services: ServiceItem[] = [
     icon: "M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01",
     accentColor: "blue",
   },
+  {
+    title: "Real-Time & WebSocket Systems",
+    description:
+      "Building low-latency bidirectional web apps with raw WebSockets, clock synchronization, and interactive browser APIs.",
+    icon: "M13 10V3L4 14h7v7l9-11h-7z",
+    accentColor: "teal",
+  },
+  {
+    title: "Cloud & Automated Pipelines",
+    description:
+      "Deploying cloud-ready apps backed by AWS foundations alongside automated Node.js scrapers, document parsers, and alert workflows.",
+    icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z",
+    accentColor: "orange",
+  },
 ];

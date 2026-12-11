@@ -72,7 +72,7 @@ export default function Certifications() {
       <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <SectionReveal className="text-center mb-10">
           <span className="text-accent font-mono tracking-widest uppercase text-sm mb-4 block">
-            05. Credentials
+            07. Credentials
           </span>
           <AnimatedTitle
             text1="Licenses &"
