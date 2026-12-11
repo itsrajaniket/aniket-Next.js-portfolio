@@ -58,6 +58,54 @@ const SHOWCASE = [
     ],
   },
   {
+    id: "crowdlight",
+    type: "Real-Time",
+    typeBadge: "bg-cyan-500/15 border-cyan-500/30 text-cyan-300",
+    period: "2026",
+    title: "CrowdLight",
+    subtitle: "Synchronized Stadium Light Show Engine — WebSockets + Sub-1ms NTP Sync",
+    description:
+      "A zero-install web platform turning thousands of audience smartphones into a frame-accurate stadium light matrix via QR scan — < 25 KB bundle, Web Audio synth, and sub-1ms NTP clock sync.",
+    fullDetails: {
+      overview: "CrowdLight turns thousands of smartphone screens in an audience into an organic, frame-accurate stadium light matrix using nothing more than a camera QR scan and a mobile web browser. Attendees install no native apps, create no accounts, and download less than 25 KB of assets.",
+      problem: "Single-use LED wristbands cost ₹300–₹600 per attendee and create plastic and lithium e-waste, native event apps suffer 80%+ drop-off on congested stadium networks, and naive WebSocket broadcasts drift out of sync due to cellular carrier latency jitter.",
+      tech: "Node.js (v18+) HTTP & static file server, Raw WebSockets (ws v8.23.0), Vanilla ES6+ JavaScript (< 25 KB audience bundle), Web Audio API, Screen Wake Lock API, High Resolution Time API (performance.now), and CSS 100dvh.",
+      features: [
+        "100-Phone Live Arena Simulator: 5-tier curved stadium amphitheater with stage LED wall, Web Audio 808 synth, and two-way live phone docking with a YOU indicator.",
+        "Sub-25 KB Audience Client: Zero-friction 1-tap join under congested 4G/5G with Screen Wake Lock and battery-conscious requestAnimationFrame suspension.",
+        "PIN-Protected Director Console: Live connected headcount telemetry, active cue monitor, emergency blackout kill-switch, and tap-tempo BPM aggregator.",
+        "Synchronized Cue Palette: Beat pulses, 10-step stadium waves, high-speed strobes, smooth RGB fades, 3-2-1-GO countdowns, and full-screen text banners.",
+        "Business & Sustainability Calculator: Interactive INR (₹) savings and e-waste impact calculator comparing CrowdLight against single-use LED wristbands."
+      ],
+      technicalHighlights: [
+        "Sub-1ms NTP Clock Engine: 5-ping roundtrip averaging using performance.now() with jitter rejection schedules cues +300ms ahead via executeAt timestamps.",
+        "Zero-Framework 24.8 KB Bundle: Pure Vanilla ES6+ eliminates React/Vue overhead and compiles down to ~6 KB gzipped for instant stadium onboarding.",
+        "Raw WebSocket Broadcasts: Pre-serializes JSON broadcast payloads once in memory using ws v8.23.0 for sub-millisecond dispatch under 60 MB RAM.",
+        "Resilient Auto-Reconnect: Exponential backoff (1s–12s with jitter) paired with window.online listeners and in-memory state catch-up for late joiners."
+      ]
+    },
+    highlights: [
+      "Sub-1ms NTP clock sync across audience devices",
+      "Under 25 KB zero-install mobile web client",
+      "100-phone interactive arena simulator + Web Audio synth",
+      "PIN-protected director console & emergency blackout",
+    ],
+    tags: ["WEBSOCKETS", "NODE.JS", "VANILLA JS", "WEB AUDIO API", "NTP SYNC"],
+    liveUrl: "https://crowdlight-4u52.onrender.com/",
+    github: "https://github.com/itsrajaniket/CrowdLight",
+    image: "/images/projects/project-crowdlight.jpg",
+    accentColor: "#06b6d4",
+    accentRgb: "6,182,212",
+    accentGrad: "from-cyan-500 to-purple-600",
+    bgGrad: "from-cyan-950/80 via-slate-900/95 to-slate-900",
+    icon: "fas fa-bolt",
+    metrics: [
+      { value: "< 1ms", label: "NTP Jitter" },
+      { value: "< 25 KB", label: "Client Size" },
+      { value: "100-Phone", label: "Simulator" },
+    ],
+  },
+  {
     id: "aihouseplanner",
     type: "Personal",
     typeBadge: "bg-teal-500/15 border-teal-500/30 text-teal-300",
@@ -382,7 +430,7 @@ export default function WorkExperience() {
                 project={project}
                 idx={idx}
                 progress={scrollYProgress}
-                range={[idx * 0.25, (idx + 1) * 0.25]}
+                range={[idx / SHOWCASE.length, (idx + 1) / SHOWCASE.length]}
                 targetScale={targetScale}
                 prefersReduced={!!prefersReduced}
                 isHovered={hoveredId === project.id}
