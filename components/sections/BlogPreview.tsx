@@ -5,7 +5,9 @@ import SectionReveal from "@/components/animations/SectionReveal";
 import AnimatedTitle from "@/components/animations/AnimatedTitle";
 
 export default function BlogPreview() {
-  const posts = getAllPosts().slice(0, 3); // show latest 3
+  const allPosts = getAllPosts();
+  const articles = allPosts.filter((p) => p.category === "article");
+  const posts = (articles.length >= 3 ? articles : allPosts).slice(0, 3); // show latest 3 articles
 
   if (posts.length === 0) return null;
 
@@ -81,6 +83,10 @@ export default function BlogPreview() {
                     <span className="flex items-center gap-1.5">
                       <i className="fas fa-calendar-alt text-accent/40" aria-hidden="true" />
                       {formatDate(post.date)}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <i className="fas fa-clock text-accent/40" aria-hidden="true" />
+                      {post.readingTime}
                     </span>
                   </div>
                   <span className="text-accent group-hover:translate-x-1 transition-transform inline-block font-black">

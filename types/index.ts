@@ -64,6 +64,7 @@ export interface BlogPost {
   readingTime: string;
   tags: string[];
   coverImage?: string | StaticImageData;
+  category?: "article" | "case-study" | "pdf";
   type?: "mdx" | "pdf";
   pdfUrl?: string;
   fileSize?: string;

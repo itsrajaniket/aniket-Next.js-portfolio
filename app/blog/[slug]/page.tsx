@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { StaticImageData } from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getPostBySlug, getAllSlugs, getRelatedPosts, formatDate } from "@/lib/blog";
@@ -59,9 +59,6 @@ export default async function BlogPostPage({
   if (!result) notFound();
 
   const { post, content } = result;
-  if (post.type === "pdf") {
-    console.log(`[DEBUG] Rendering PDF Blog Post: ${post.title}, URL: ${post.pdfUrl}`);
-  }
 
   return (
     <>
@@ -108,6 +105,20 @@ export default async function BlogPostPage({
             </span>
           </div>
 
+          {/* Cover Image */}
+          {post.type !== "pdf" && post.coverImage && (
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-10 border border-surfaceBorder/10 shadow-xl">
+              <Image
+                src={post.coverImage}
+                alt={post.title}
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+          )}
+
           {/* Content */}
           {post.type === "pdf" && post.pdfUrl ? (
             <PdfViewer url={post.pdfUrl} title={post.title} fileSize={post.fileSize} />
@@ -132,19 +143,23 @@ export default async function BlogPostPage({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
                   {prev ? (
                     <Link
-                      href={`/blog/${prev.slug}`}
+                      href={prev.slug}
                       className="glass p-6 rounded-2xl border border-surfaceBorder/10 hover:border-accent/40 transition-all group"
                     >
-                      <span className="text-xs text-accent uppercase tracking-wider mb-2 block">Previous Post</span>
+                      <span className="text-xs text-accent uppercase tracking-wider mb-2 block">
+                        Previous · {prev.readingTime}
+                      </span>
                       <h4 className="text-main font-bold line-clamp-1 group-hover:text-accent transition-colors">{prev.title}</h4>
                     </Link>
                   ) : <div />}
                   {next ? (
                     <Link
-                      href={`/blog/${next.slug}`}
+                      href={next.slug}
                       className="glass p-6 rounded-2xl border border-surfaceBorder/10 hover:border-accent/40 transition-all text-right group"
                     >
-                      <span className="text-xs text-accent uppercase tracking-wider mb-2 block">Next Post</span>
+                      <span className="text-xs text-accent uppercase tracking-wider mb-2 block">
+                        Next · {next.readingTime}
+                      </span>
                       <h4 className="text-main font-bold line-clamp-1 group-hover:text-accent transition-colors">{next.title}</h4>
                     </Link>
                   ) : <div />}
