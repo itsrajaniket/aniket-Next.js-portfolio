@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Aniket Raj",
   },
   description:
-    "Aniket Raj – Full-Stack Developer (MERN + Next.js) building AI-powered SaaS apps with OpenAI, Claude, and Gemini. 3 live projects. Immediate joiner. Based in India.",
+    "Aniket Raj – Full-Stack Developer (MERN + Next.js) & 2x AWS Certified Engineer building AI-powered SaaS apps with OpenAI, Claude, and Gemini. 10+ live projects. Immediate joiner. Based in India.",
   keywords: [
     "Aniket Raj",
     "Full Stack Developer",
