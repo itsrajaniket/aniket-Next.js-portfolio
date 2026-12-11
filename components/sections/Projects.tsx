@@ -8,6 +8,7 @@ import ProjectCard from "@/components/shared/ProjectCard";
 import SectionReveal from "@/components/animations/SectionReveal";
 import AnimatedTitle from "@/components/animations/AnimatedTitle";
 
+const INITIAL_VISIBLE = 6;
 const FILTERS = ["All", "React", "JavaScript", "Web API", "Tools"] as const;
 type Filter = (typeof FILTERS)[number];
 
@@ -21,9 +22,13 @@ const FILTER_MAP: Record<Filter, (tags: string[]) => boolean> = {
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
+  const [showAll, setShowAll] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const filtered = projects.filter((p) => FILTER_MAP[activeFilter](p.tags));
+  const hasMore = activeFilter === "All" && filtered.length > INITIAL_VISIBLE;
+  const visibleProjects = hasMore && !showAll ? filtered.slice(0, INITIAL_VISIBLE) : filtered;
+  const remainingCount = filtered.length - INITIAL_VISIBLE;
 
   const containerVariants = {
     visible: {
@@ -88,17 +93,20 @@ export default function Projects() {
           initial="hidden"
           animate="visible"
           aria-live="polite"
-          aria-label={`Showing ${filtered.length} projects`}
+          aria-label={`Showing ${visibleProjects.length} of ${filtered.length} projects`}
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, index) => (
+            {visibleProjects.map((project, index) => (
               <motion.div
                 key={project.id}
                 layout
                 exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                 className="h-full"
               >
-                <ProjectCard project={project} index={index} />
+                <ProjectCard
+                  project={project}
+                  index={index < INITIAL_VISIBLE ? index : index - INITIAL_VISIBLE}
+                />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -110,8 +118,28 @@ export default function Projects() {
           </p>
         )}
 
-        {/* GitHub CTA */}
-        <SectionReveal delay={0.3} className="text-center mt-14">
+        {/* Show All / Show Less & GitHub CTA */}
+        <SectionReveal delay={0.2} className="flex flex-wrap items-center justify-center gap-4 mt-14">
+          {hasMore && (
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent text-inverseText font-bold rounded-xl hover:scale-105 transition-all shadow-lg shadow-accent/20"
+            >
+              {showAll ? (
+                <>
+                  Show Less
+                  <i className="fas fa-chevron-up text-sm" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Show All {filtered.length} Projects (+{remainingCount})
+                  <i className="fas fa-chevron-down text-sm" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          )}
           <a
             href="https://github.com/itsrajaniket"
             target="_blank"
