@@ -28,10 +28,10 @@ export default function BlogPreview() {
             <span className="text-accent font-mono tracking-widest uppercase text-sm mb-4 block">
               08. Writing
             </span>
-            <AnimatedTitle 
-              text1="The Technical" 
-              text2="Journal" 
-              className="text-4xl lg:text-5xl" 
+            <AnimatedTitle
+              text1="The Technical"
+              text2="Journal"
+              className="text-4xl lg:text-5xl"
             />
             <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent rounded-full mt-4" />
           </div>
@@ -45,7 +45,7 @@ export default function BlogPreview() {
             <i className="fas fa-arrow-right text-xs" aria-hidden="true" />
           </Link>
         </SectionReveal>
- 
+
         {/* Post cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post, idx) => (

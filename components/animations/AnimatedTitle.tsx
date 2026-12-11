@@ -34,8 +34,8 @@ export default function AnimatedTitle({
       {/* Part 2: Outlined Text sweeping carefully to Solid Accent */}
       <span className="relative inline-block w-fit">
         <motion.span
-          className="block text-transparent"
-          style={{ WebkitTextStroke: "2px rgba(167, 139, 250, 0.3)" }}
+          className="block text-transparent pb-[0.18em] -mb-[0.18em]"
+          style={{ WebkitTextStroke: "2px rgb(var(--accent) / 0.25)" }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10%" }}
@@ -45,7 +45,7 @@ export default function AnimatedTitle({
         </motion.span>
         
         <motion.span
-          className="absolute top-0 left-0 text-accent overflow-hidden whitespace-nowrap drop-shadow-[0_0_20px_rgba(167,139,250,0.4)]"
+          className="absolute top-0 left-0 text-accent overflow-hidden whitespace-nowrap pb-[0.18em] -mb-[0.18em] drop-shadow-[0_0_20px_rgb(var(--accent)/0.35)]"
           initial={{ width: "0%" }}
           whileInView={{ width: "100%" }}
           viewport={{ once: true, margin: "-10%" }}

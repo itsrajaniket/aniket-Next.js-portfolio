@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks";
 import AnimatedTitle from "@/components/animations/AnimatedTitle";
 
 const BASE_CARDS = [
@@ -41,14 +42,17 @@ function shuffleCards(): CardData[] {
 }
 
 export default function MemoryGame() {
+  const prefersReduced = useReducedMotion();
   const [cards, setCards] = useState<CardData[]>([]);
   const [flippedIndices, setFlippedIndices] = useState<number[]>([]);
+  const [mismatchPair, setMismatchPair] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [matches, setMatches] = useState(0);
   const [bestMoves, setBestMoves] = useState<number | null>(null);
   const [isWon, setIsWon] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [gameId, setGameId] = useState(0);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const flipTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -125,10 +129,12 @@ export default function MemoryGame() {
     }
     setCards(shuffleCards());
     setFlippedIndices([]);
+    setMismatchPair([]);
     setMoves(0);
     setMatches(0);
     setIsWon(false);
     setIsLocked(false);
+    setGameId((id) => id + 1);
   }, []);
 
   useEffect(() => {
@@ -202,6 +208,7 @@ export default function MemoryGame() {
         }
       } else {
         playSound("error");
+        setMismatchPair([firstIndex, secondIndex]);
         flipTimeoutRef.current = setTimeout(() => {
           setCards((prev) =>
             prev.map((c, idx) =>
@@ -211,9 +218,10 @@ export default function MemoryGame() {
             )
           );
           setFlippedIndices([]);
+          setMismatchPair([]);
           setIsLocked(false);
           flipTimeoutRef.current = null;
-        }, 850);
+        }, 780);
       }
     }
   };
@@ -263,9 +271,10 @@ export default function MemoryGame() {
 
           {isWon && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-accent/15 border border-accent/40 text-accent px-6 py-3 rounded-2xl mb-6 inline-block"
+              initial={{ opacity: 0, scale: 0.9, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+              className="bg-accent/15 border border-accent/40 text-accent px-6 py-3 rounded-2xl mb-6 inline-block shadow-[0_0_25px_rgb(var(--accent)/0.2)]"
             >
               <p className="text-base sm:text-lg font-bold">
                 Cleared in {moves} moves!
@@ -277,10 +286,10 @@ export default function MemoryGame() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <motion.button
               type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              whileHover={prefersReduced ? undefined : { scale: 1.04 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               onClick={initializeGame}
-              className="px-6 py-2.5 bg-accent text-inverseText rounded-full text-sm font-bold transition-all shadow-lg shadow-accent/20 inline-flex items-center gap-2"
+              className="px-6 py-2.5 bg-accent text-inverseText rounded-full text-sm font-bold transition-shadow shadow-lg shadow-accent/20 inline-flex items-center gap-2"
             >
               <i className="fas fa-redo text-xs" aria-hidden="true" />
               Restart Game
@@ -301,52 +310,122 @@ export default function MemoryGame() {
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-2 sm:gap-3 md:gap-4 max-w-md mx-auto">
-          {cards.map((card, index) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => handleCardClick(index)}
-              disabled={card.isMatched}
-              aria-label={
-                card.isFlipped || card.isMatched
-                  ? `${card.name}${card.isMatched ? " (matched)" : ""}`
-                  : `Hidden card ${index + 1}`
-              }
-              className="relative w-full aspect-square [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl"
-            >
-              <motion.div
-                className="w-full h-full relative [transform-style:preserve-3d] cursor-pointer"
-                animate={{ rotateY: card.isFlipped ? 180 : 0 }}
-                transition={{ duration: 0.5, type: "spring", stiffness: 260, damping: 22 }}
-              >
-                {/* Card Back (hidden face) */}
-                <div className="absolute inset-0 [backface-visibility:hidden] bg-card/80 backdrop-blur-md border border-surfaceBorder/15 rounded-xl shadow-lg flex items-center justify-center hover:border-accent/50 transition-colors">
-                  <i
-                    className="fas fa-question text-xl sm:text-2xl text-muted/60"
-                    aria-hidden="true"
-                  />
-                </div>
+        <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 md:gap-4 max-w-md mx-auto">
+          {cards.map((card, index) => {
+            const isMismatched = mismatchPair.includes(index);
+            const isRevealed = card.isFlipped || card.isMatched;
 
-                {/* Card Front (tech icon) */}
-                <div
-                  className={`absolute inset-0 [backface-visibility:hidden] backdrop-blur-md rounded-xl flex flex-col items-center justify-center gap-1 [transform:rotateY(180deg)] border transition-colors ${
-                    card.isMatched
-                      ? "bg-accent/10 border-accent/60 shadow-[0_0_20px_rgba(var(--accent),0.25)]"
-                      : "bg-card/90 border-surfaceBorder/25 shadow-lg"
-                  }`}
+            return (
+              <motion.button
+                key={`${gameId}-${card.id}`}
+                type="button"
+                onClick={() => handleCardClick(index)}
+                disabled={card.isMatched}
+                initial={
+                  prefersReduced ? false : { opacity: 0, y: 18, scale: 0.9 }
+                }
+                animate={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        scale: card.isMatched ? [1, 1.09, 1] : 1,
+                        x: isMismatched ? [0, -6, 6, -4, 4, 0] : 0,
+                      }
+                }
+                transition={
+                  card.isMatched
+                    ? { duration: 0.38, ease: "easeOut" }
+                    : isMismatched
+                      ? { duration: 0.35, ease: "easeInOut" }
+                      : {
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 22,
+                          delay: index * 0.022,
+                        }
+                }
+                whileHover={
+                  prefersReduced || isRevealed
+                    ? undefined
+                    : { y: -4, scale: 1.04 }
+                }
+                whileTap={
+                  prefersReduced || isRevealed ? undefined : { scale: 0.94 }
+                }
+                aria-label={
+                  isRevealed
+                    ? `${card.name}${card.isMatched ? " (matched)" : ""}`
+                    : `Hidden card ${index + 1}`
+                }
+                className="group relative w-full aspect-square [perspective:1100px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-2xl"
+              >
+                <motion.div
+                  className="w-full h-full relative [transform-style:preserve-3d] cursor-pointer"
+                  animate={{
+                    rotateY: isRevealed ? 180 : 0,
+                    scale: isRevealed && !card.isMatched ? [1, 1.05, 1] : 1,
+                  }}
+                  transition={
+                    prefersReduced
+                      ? { duration: 0.15 }
+                      : {
+                          rotateY: {
+                            type: "spring",
+                            stiffness: 220,
+                            damping: 21,
+                            mass: 0.85,
+                          },
+                          scale: { duration: 0.32, ease: "easeOut" },
+                        }
+                  }
                 >
-                  <i
-                    className={`${card.icon} text-2xl sm:text-3xl ${card.color}`}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[10px] font-mono text-muted leading-none hidden sm:block">
-                    {card.name}
-                  </span>
-                </div>
-              </motion.div>
-            </button>
-          ))}
+                  {/* Card Back (hidden face) */}
+                  <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl bg-gradient-to-br from-card/90 via-card/70 to-card/90 backdrop-blur-md border border-surfaceBorder/15 group-hover:border-accent/50 group-hover:shadow-[0_10px_24px_-6px_rgb(var(--accent)/0.28)] transition-all duration-300 flex items-center justify-center overflow-hidden shadow-lg">
+                    <div
+                      className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle at 1px 1px, rgb(var(--accent) / 0.35) 1px, transparent 0)",
+                        backgroundSize: "12px 12px",
+                      }}
+                    />
+                    <span className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-surfaceBorder/5 border border-surfaceBorder/10 group-hover:border-accent/35 group-hover:bg-accent/10 flex items-center justify-center transition-all duration-300">
+                      <i
+                        className="fas fa-code text-sm sm:text-base text-muted/70 group-hover:text-accent transition-colors duration-300"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+
+                  {/* Card Front (tech icon) */}
+                  <div
+                    className={`absolute inset-0 [backface-visibility:hidden] backdrop-blur-md rounded-2xl flex flex-col items-center justify-center gap-1.5 [transform:rotateY(180deg)] border transition-all duration-300 overflow-hidden ${
+                      card.isMatched
+                        ? "bg-accent/15 border-accent/60 shadow-[0_0_24px_rgb(var(--accent)/0.3)]"
+                        : isMismatched
+                          ? "bg-rose-500/10 border-rose-500/60 shadow-[0_0_20px_rgba(244,63,94,0.25)]"
+                          : "bg-card/95 border-surfaceBorder/25 shadow-xl"
+                    }`}
+                  >
+                    {card.isMatched && (
+                      <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-accent text-inverseText flex items-center justify-center text-[8px]">
+                        <i className="fas fa-check" aria-hidden="true" />
+                      </span>
+                    )}
+                    <i
+                      className={`${card.icon} text-2xl sm:text-3xl ${card.color} drop-shadow-sm`}
+                      aria-hidden="true"
+                    />
+                    <span className="text-[10px] font-mono text-muted leading-none hidden sm:block">
+                      {card.name}
+                    </span>
+                  </div>
+                </motion.div>
+              </motion.button>
+            );
+          })}
         </div>
       </div>
     </section>
