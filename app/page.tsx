@@ -20,13 +20,13 @@ export default function HomePage() {
       <Hero />
       <About />
       <Skills />
-      <MemoryGame />
       <WorkExperience />
       <Projects />
       <Services />
       <Education />
       <Certifications />
       <BlogPreview />
+      <MemoryGame />
       <Contact />
       <Footer />
       {/* Tracks section views, scroll depth, outbound clicks */}
