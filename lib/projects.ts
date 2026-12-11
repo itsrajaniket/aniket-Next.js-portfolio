@@ -12,8 +12,53 @@ import dogImg from "@/public/images/projects/project-dog.jpg";
 import claudeImg from "@/public/images/projects/project-claude.png";
 import reviewclickImg from "@/public/images/projects/project-reviewclick.png";
 import aihouseplanImg from "@/public/images/projects/project-aihouseplan.png";
+import govscanImg from "@/public/images/projects/project-govscan.jpg";
+import crowdlightImg from "@/public/images/projects/project-crowdlight.jpg";
+import noticeboardImg from "@/public/images/projects/project-noticeboard.jpg";
 
 export const projects: Project[] = [
+  {
+    id: "govscan-ai",
+    title: "GovScan AI",
+    description:
+      "Autonomous, local-first intelligence radar that discovers Indian government & PSU job notifications, evaluates eligibility clause-by-clause via Google Gemini, and delivers alerts to Telegram, Excel, and an interactive dashboard.",
+    tags: ["NODE.JS", "GEMINI API", "SQLITE", "TELEGRAM API"],
+    github: "https://github.com/itsrajaniket/GovScan-AI",
+    live: "https://itsrajaniket.github.io/GovScan-AI/",
+    image: govscanImg,
+    icon: "fas fa-satellite-dish",
+    featured: true,
+    accentColor: "emerald",
+    hasCaseStudy: true,
+  },
+  {
+    id: "crowdlight",
+    title: "CrowdLight",
+    description:
+      "Zero-install synchronized smartphone light show engine for stadiums and concerts using WebSockets, sub-1ms NTP clock sync, Web Audio synthesis, and a < 25 KB audience client.",
+    tags: ["WEBSOCKETS", "NODE.JS", "WEB AUDIO API", "HTML5 / CSS3"],
+    github: "https://github.com/itsrajaniket/CrowdLight",
+    live: "https://crowdlight-4u52.onrender.com/",
+    image: crowdlightImg,
+    icon: "fas fa-bolt",
+    featured: true,
+    accentColor: "cyan",
+    hasCaseStudy: true,
+  },
+  {
+    id: "notice-board",
+    title: "Notice Board App",
+    description:
+      "Full-stack announcement board with database-level priority sorting that pins Urgent notices first, category badges, and a dark/light glassmorphism UI built with Next.js, Prisma, and TiDB Cloud.",
+    tags: ["NEXT.JS", "REACT", "PRISMA", "TIDB", "TAILWIND CSS"],
+    github: "https://github.com/itsrajaniket/notice-board",
+    live: "https://notice-board-tau-seven.vercel.app/",
+    image: noticeboardImg,
+    icon: "fas fa-thumbtack",
+    featured: true,
+    accentColor: "indigo",
+    hasCaseStudy: true,
+  },
   {
     id: "reviewclick-ai",
     title: "ReviewClick AI",
